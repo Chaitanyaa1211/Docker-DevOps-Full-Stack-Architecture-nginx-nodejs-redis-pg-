@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>DevOps Docker Architecture</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            background:#0f172a;
+            color:white;
+            text-align:center;
+        }
+
+        h1{
+            margin-top:40px;
+        }
+
+        .container{
+            display:flex;
+            justify-content:center;
+            gap:30px;
+            margin-top:80px;
+        }
+
+        .box{
+            background:#1e293b;
+            padding:30px;
+            border-radius:10px;
+            width:150px;
+        }
+
+        .arrow{
+            font-size:30px;
+            align-self:center;
+        }
+
+        #visits{
+            margin-top:40px;
+            font-size:20px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h1>Docker DevOps Architecture</h1>
+
+<div class="container">
+
+<div class="box">Nginx</div>
+
+<div class="arrow">→</div>
+
+<div class="box">Node.js</div>
+
+<div class="arrow">→</div>
+
+<div class="box">Redis Cache</div>
+
+<div class="arrow">→</div>
+
+<div class="box">PostgreSQL</div>
+
+</div>
+
+<div id="visits"></div>
+
+<script>
+
+fetch("/visits")
+.then(res => res.text())
+.then(data => {
+    document.getElementById("visits").innerHTML = data
+})
+
+</script>
+
+</body>
+</html>
